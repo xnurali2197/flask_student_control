@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="main-container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white py-3">
+                    <h3 class="mb-0">
+                        <i class="bi bi-person-plus-fill"></i> Add New Student
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstname" class="form-label">
+                                    <i class="bi bi-person"></i> First Name *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="firstname" name="firstname" required >
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="lastname" class="form-label">
+                                    <i class="bi bi-person"></i> Last Name *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="lastname" name="lastname" required >
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="group" class="form-label">
+                                    <i class="bi bi-bookmark"></i> Group
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="group" name="group" >
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="birth" class="form-label">
+                                    <i class="bi bi-calendar"></i> Date of Birth *
+                                </label>
+                                <input type="date" class="form-control form-control-lg" 
+                                       id="birth" name="birth" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="image" class="form-label">
+                                <i class="bi bi-image"></i> Profile Photo (Optional)
+                            </label>
+                            <input type="file" class="form-control form-control-lg" 
+                                   id="image" name="image" accept="image/*">
+                            <div class="form-text">
+                                <i class="bi bi-info-circle"></i> If no photo is uploaded, 
+                                a default avatar will be generated automatically.
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle"></i> Add Student
+                            </button>
+                            <a href="/" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Help Section -->
+            <div class="card border-0 shadow mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-lightbulb text-warning"></i> Instructions
+                    </h5>
+                    <ul class="mb-0">
+                        <li>First name and last name should contain only letters (2-30 characters)</li>
+                        <li>Group field is optional</li>
+                        <li>Date of birth must be between 1900 and today</li>
+                        <li>Profile photo is optional - formats: JPG, PNG, GIF, WEBP</li>
+                        <li>Maximum file size: 16MB</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="main-container">
+    <div class="row">
+        <div class="col-md-4">
+            <!-- Profile Card -->
+            <div class="card border-0 shadow text-center">
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <img src="{{ student.get_image() }}" 
+                             alt="{{ student.firstname }} {{ student.lastname }}" 
+                             class="profile-image">
+                    </div>
+                    
+                    <h3 class="mb-2">{{ student.firstname }} {{ student.lastname }}</h3>
+                    
+                    {% if student.group %}
+                        <span class="badge bg-primary mb-3" style="font-size: 1rem;">
+                            <i class="bi bi-bookmark"></i> {{ student.group }}
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary mb-3" style="font-size: 1rem;">
+                            <i class="bi bi-bookmark"></i> No Group
+                        </span>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="/student/update/{{ student.id }}" class="btn btn-warning btn-lg">
+                            <i class="bi bi-pencil-square"></i> Edit Profile
+                        </a>
+                        
+                        <button type="button" class="btn btn-danger btn-lg" 
+                                data-bs-toggle="modal" data-bs-target="#deleteModal">
+                            <i class="bi bi-trash"></i> Delete Student
+                        </button>
+                        
+                        <a href="/" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <!-- Student Information -->
+            <div class="card border-0 shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-info-circle"></i> Student Information
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-person-badge"></i> First Name
+                                </h6>
+                                <h4>{{ student.firstname }}</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-person-badge"></i> Last Name
+                                </h6>
+                                <h4>{{ student.lastname }}</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-bookmark-fill"></i> Group
+                                </h6>
+                                <h4>{{ student.group or 'Not Assigned' }}</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-calendar-heart"></i> Age
+                                </h6>
+                                <h4 class="text-primary">{{ student.get_age() }} years old</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Birth Information -->
+            <div class="card border-0 shadow mb-4">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-cake"></i> Birth Information
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-calendar-event"></i> Date of Birth
+                                </h6>
+                                <h4>{{ student.birth.strftime('%B %d, %Y') }}</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-calendar-check"></i> Day of Week
+                                </h6>
+                                <h4>{{ student.birth.strftime('%A') }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Information -->
+            <div class="card border-0 shadow">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-database"></i> System Information
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-hash"></i> Student ID
+                                </h6>
+                                <h4>#{{ student.id }}</h4>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="info-item">
+                                <h6 class="text-muted mb-2">
+                                    <i class="bi bi-calendar-plus"></i> Added to System
+                                </h6>
+                                <h4>{{ student.created_date.strftime('%B %d, %Y') if student.created_date else 'N/A' }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="deleteModalLabel">
+                    <i class="bi bi-exclamation-triangle"></i> Confirm Deletion
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">Are you sure you want to delete <strong>{{ student.firstname }} {{ student.lastname }}</strong>?</p>
+                <p class="text-danger mb-0"><small><i class="bi bi-exclamation-circle"></i> This action cannot be undone!</small></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Cancel
+                </button>
+                <a href="/student/delete/{{ student.id }}" class="btn btn-danger">
+                    <i class="bi bi-trash"></i> Yes, Delete
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

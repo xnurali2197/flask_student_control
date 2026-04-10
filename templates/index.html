@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="main-container">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1 class="text-center mb-4">
+                <i class="bi bi-people-fill text-primary"></i> All Students
+            </h1>
+            
+            <!-- Search and Filter -->
+            <form method="GET" action="/">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" class="form-control" name="search" 
+                                   placeholder="Search by name..." value="{{ search_query }}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select form-select-lg" name="group">
+                            <option value="">All Groups</option>
+                            {% for g in groups %}
+                                <option value="{{ g }}" {% if g == selected_group %}selected{% endif %}>
+                                    {{ g }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-filter"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Students Grid -->
+    <div class="row g-4">
+        {% if students %}
+            {% for student in students %}
+            <div class="col-md-4">
+                <div class="student-card">
+                    <div class="img-container">
+                        <img src="{{ student.get_image() }}" alt="{{ student.firstname }} {{ student.lastname }}">
+                    </div>
+                    
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">
+                            {{ student.firstname }} {{ student.lastname }}
+                        </h5>
+                        
+                        <div class="mb-2">
+                            {% if student.group %}
+                                <span class="badge bg-primary">
+                                    <i class="bi bi-bookmark"></i> {{ student.group }}
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-bookmark"></i> No Group
+                                </span>
+                            {% endif %}
+                            <span class="badge bg-info badge-age">
+                                <i class="bi bi-calendar"></i> {{ student.get_age() }} years old
+                            </span>
+                        </div>
+                        
+                        <p class="text-muted mb-3">
+                            <i class="bi bi-cake"></i> Born: {{ student.birth.strftime('%B %d, %Y') }}
+                        </p>
+                        
+                        <div class="d-grid">
+                            <a href="/student/{{ student.id }}" class="btn btn-primary">
+                                <i class="bi bi-eye"></i> View Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i> No students found.
+                    {% if search_query or selected_group %}
+                        <a href="/" class="alert-link">Clear filters</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if students %}
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="alert alert-light text-center">
+                <strong>Total Students:</strong> {{ students|length }}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="main-container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-warning py-3">
+                    <h3 class="mb-0">
+                        <i class="bi bi-pencil-square"></i> Update Student
+                    </h3>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" enctype="multipart/form-data">
+                        <!-- Current Photo -->
+                        <div class="text-center mb-4">
+                            <label class="form-label fw-bold">Current Photo</label>
+                            <div>
+                                <img src="{{ student.get_image() }}" 
+                                     alt="{{ student.firstname }} {{ student.lastname }}"
+                                     class="profile-image">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstname" class="form-label">
+                                    <i class="bi bi-person"></i> First Name *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="firstname" name="firstname" 
+                                       value="{{ student.firstname }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="lastname" class="form-label">
+                                    <i class="bi bi-person"></i> Last Name *
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="lastname" name="lastname" 
+                                       value="{{ student.lastname }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="group" class="form-label">
+                                    <i class="bi bi-bookmark"></i> Group
+                                </label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="group" name="group" 
+                                       value="{{ student.group or '' }}">
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="birth" class="form-label">
+                                    <i class="bi bi-calendar"></i> Date of Birth *
+                                </label>
+                                <input type="date" class="form-control form-control-lg" 
+                                       id="birth" name="birth" 
+                                       value="{{ student.birth.strftime('%Y-%m-%d') }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="image" class="form-label">
+                                <i class="bi bi-image"></i> Change Profile Photo (Optional)
+                            </label>
+                            <input type="file" class="form-control form-control-lg" 
+                                   id="image" name="image" accept="image/*">
+                            <div class="form-text">
+                                <i class="bi bi-info-circle"></i> Leave empty to keep current photo
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="bi bi-check-circle"></i> Update Student
+                            </button>
+                            <a href="/student/{{ student.id }}" class="btn btn-outline-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
